@@ -1,0 +1,149 @@
+[
+  {
+    "key": "model",
+    "tags": [
+      "embodied",
+      "brain"
+    ],
+    "venue": "arXiv · 2026",
+    "title": "DS-VLA: A Dendritic-inspired Vision-Language-Action Model for Robust Action Control",
+    "authors": [
+      "Yaxing Lyu",
+      "Jingyi Li",
+      "Mingkun Xu",
+      "Yujie Wu"
+    ],
+    "url": "https://arxiv.org/abs/2609.32253",
+    "zh": "把树突分支的记忆引入动作策略，研究机器人在动作被打断时如何恢复控制。",
+    "en": "Can a robot recover an interrupted action? We draw on dendritic branch memory to study robust control."
+  },
+  {
+    "key": "kc",
+    "tags": [
+      "agents"
+    ],
+    "venue": "arXiv · 2026",
+    "title": "KC-Bench: A Dynamic Interactive Benchmark for Evaluating Knowledge Conflicts in LLM Agents",
+    "authors": [
+      "Yaxing Lyu",
+      "Shengjie Zhou",
+      "Binbin Toh",
+      "Pengyu Zhu",
+      "Lijun Li"
+    ],
+    "url": "https://arxiv.org/abs/2609.03588",
+    "zh": "当用户描述、模型记忆和工具观测互相矛盾时，智能体会依据什么行动？",
+    "en": "When a user, a model’s memory and a tool disagree, which source guides the agent’s next action?"
+  },
+  {
+    "key": "critic",
+    "tags": [
+      "embodied"
+    ],
+    "venue": "ECCV · 2026",
+    "title": "From Passive Observer to Active Critic: Reinforcement Learning Elicits Process Reasoning for Robotic Manipulation",
+    "authors": [
+      "Yibin Liu",
+      "Yaxing Lyu",
+      "Daqi Gao",
+      "Zhixuan Liang",
+      "Weiliang Tang",
+      "Shilong Mu",
+      "Xiaokang Yang",
+      "Yao Mu"
+    ],
+    "url": "https://arxiv.org/abs/2603.15600",
+    "zh": "用强化学习训练模型逐步判断机器人操作过程。",
+    "en": "Training a model with reinforcement learning to critique a manipulation trajectory as it unfolds."
+  },
+  {
+    "key": "r3dp",
+    "tags": [
+      "embodied"
+    ],
+    "venue": "ECCV · 2026",
+    "title": "R3DP: Real-Time 3D-Aware Policy for Embodied Manipulation",
+    "authors": [
+      "Yuhao Zhang",
+      "Wanxi Dong",
+      "Yue Shi",
+      "Yi Liang",
+      "Jingnan Gao",
+      "Qiaochu Yang",
+      "Yaxing Lyu",
+      "Zhixuan Liang",
+      "Yibin Liu",
+      "Congsheng Xu",
+      "Xianda Guo",
+      "Wei Sui",
+      "Yaohui Jin",
+      "Xiaokang Yang",
+      "Yanyan Xu",
+      "Yao Mu"
+    ],
+    "url": "https://arxiv.org/abs/2603.14498",
+    "zh": "在机器人操作中，同时考虑三维空间感知与实时决策。",
+    "en": "Combining 3D spatial perception with real-time action selection for manipulation."
+  },
+  {
+    "key": "uniace",
+    "tags": [
+      "agents"
+    ],
+    "venue": "arXiv · 2026",
+    "title": "UniACE: A Unified Framework for Evaluating LLM Agentic Capabilities",
+    "authors": [
+      "Pengyu Zhu",
+      "Lijun Li",
+      "Yaxing Lyu",
+      "Qianxin Luo",
+      "Jingyi Yang",
+      "Yi Liu",
+      "Tingfeng Hui",
+      "Xinyu Yuan",
+      "Li Sun",
+      "Sen Su",
+      "Jing Shao"
+    ],
+    "url": "https://arxiv.org/abs/2605.27898",
+    "zh": "用统一框架比较语言模型在不同任务中的智能体能力。",
+    "en": "A shared framework for comparing agent capabilities across language models and tasks."
+  },
+  {
+    "key": "music",
+    "tags": [
+      "brain"
+    ],
+    "venue": "CogSci · 2025",
+    "title": "How Generative Music Affects the ISO Principle-Based Emotion-Focused Therapy: An EEG Study",
+    "authors": [
+      "Jiayu Bao",
+      "Yaxing Lyu",
+      "Jingyi Yang",
+      "Yucheng Jin",
+      "Jiangtao Gong"
+    ],
+    "url": "https://escholarship.org/uc/item/8vm0733p",
+    "zh": "通过脑电实验，比较生成音乐与人类创作的音乐对情绪调节的影响。",
+    "en": "An EEG experiment comparing how generated and human-composed music affect emotion regulation."
+  },
+  {
+    "key": "shadows",
+    "tags": [
+      "agents"
+    ],
+    "venue": "arXiv · 2025",
+    "title": "Collaborative Shadows: Distributed Backdoor Attacks in LLM-Based Multi-Agent Systems",
+    "authors": [
+      "Pengyu Zhu",
+      "Lijun Li",
+      "Yaxing Lyu",
+      "Li Sun",
+      "Sen Su",
+      "Jing Shao"
+    ],
+    "url": "https://arxiv.org/abs/2510.11246",
+    "zh": "研究多智能体协作系统中的安全与信任问题。",
+    "en": "A study of security and trust in cooperating language-model agents."
+  }
+]

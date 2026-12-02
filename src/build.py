@@ -54,6 +54,7 @@ def build(english):
     title = tr('吕亚星 Yaxing Lyu · 个人主页','Yaxing Lyu · Research & Field Notes')
     css = (src/'style.css').read_text()
     css = "@font-face{font-family:'Instrument Serif';src:url("+data_uri('instrument-serif.ttf','font/ttf')+") format('truetype');font-display:swap} :root{--terrain:url("+data_uri('terrain.webp','image/webp')+")}"+css
+    css += "@font-face{font-family:'Field Notes CJK';src:url("+data_uri('noto-sc-subset.ttf','font/ttf')+") format('truetype');font-display:swap}"
     css += (src/'vendor/html-runtime.css').read_text()
     runtime=(src/'vendor/html-runtime.js').read_text()
     cover = data_uri('yaxing-lyu.jpg','image/jpeg')

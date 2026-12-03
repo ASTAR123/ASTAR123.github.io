@@ -1,0 +1,74 @@
+[
+  {
+    "key": "hku",
+    "en": "The University of Hong Kong",
+    "zh": "香港大学",
+    "role_en": "Direct-entry PhD in embodied intelligence and robotics, School of Computing and Data Science.",
+    "role_zh": "计算与数据科学学院直博，研究具身智能与机器人。",
+    "url": "https://www.hku.hk/",
+    "logo": true
+  },
+  {
+    "key": "xmu",
+    "en": "Xiamen University",
+    "zh": "厦门大学",
+    "role_en": "Undergraduate studies in artificial intelligence. A Project 985, Project 211 and Double First-Class university.",
+    "role_zh": "人工智能专业本科。厦门大学是「985 工程」「211 工程」和「双一流」建设高校。",
+    "url": "https://www.xmu.edu.cn/",
+    "logo": true
+  },
+  {
+    "key": "shlab",
+    "en": "Shanghai Artificial Intelligence Laboratory",
+    "zh": "上海人工智能实验室",
+    "role_en": "Research on the safety and trustworthiness of AI agents.",
+    "role_zh": "参与安全可信智能体研究。",
+    "url": "https://www.shlab.org.cn/",
+    "logo": true
+  },
+  {
+    "key": "giist",
+    "en": "Guangdong Institute of Intelligence Science and Technology",
+    "zh": "广东省智能科学与技术研究院",
+    "role_en": "Research assistant working on brain-inspired artificial intelligence.",
+    "role_zh": "研究助理，参与脑启发人工智能研究。",
+    "url": "https://www.gdiist.cn/",
+    "logo": true
+  },
+  {
+    "key": "thu",
+    "en": "Tsinghua University",
+    "zh": "清华大学",
+    "role_en": "Research assistantship.",
+    "role_zh": "研究助理。",
+    "url": "https://www.tsinghua.edu.cn/en/",
+    "logo": true
+  },
+  {
+    "key": "sjtu",
+    "en": "Shanghai Jiao Tong University",
+    "zh": "上海交通大学",
+    "role_en": "Research assistantship.",
+    "role_zh": "研究助理。",
+    "url": "https://en.sjtu.edu.cn/",
+    "logo": true
+  },
+  {
+    "key": "polyu",
+    "en": "The Hong Kong Polytechnic University",
+    "zh": "香港理工大学",
+    "role_en": "Research assistantship.",
+    "role_zh": "研究助理。",
+    "url": "https://www.polyu.edu.hk/",
+    "logo": true
+  },
+  {
+    "key": "westlake",
+    "en": "Westlake University",
+    "zh": "西湖大学",
+    "role_en": "Summer school participant.",
+    "role_zh": "参加暑期学校。",
+    "url": "https://www.westlake.edu.cn/",
+    "logo": true
+  }
+]

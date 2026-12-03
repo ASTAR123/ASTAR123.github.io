@@ -15,7 +15,14 @@
     ],
     "url": "https://arxiv.org/abs/2609.32253",
     "zh": "把树突分支的记忆引入动作策略，研究机器人在动作被打断时如何恢复控制。",
-    "en": "Can a robot recover an interrupted action? We draw on dendritic branch memory to study robust control."
+    "en": "Can a robot recover an interrupted action? We draw on dendritic branch memory to study robust control.",
+    "equal_first": [],
+    "corresponding": [
+      "Mingkun Xu",
+      "Yujie Wu"
+    ],
+    "byline_source": "https://arxiv.org/pdf/2609.32253#page=1",
+    "figure_page": 2
   },
   {
     "key": "kc",
@@ -33,7 +40,17 @@
     ],
     "url": "https://arxiv.org/abs/2609.03588",
     "zh": "当用户描述、模型记忆和工具观测互相矛盾时，智能体会依据什么行动？",
-    "en": "When a user, a model’s memory and a tool disagree, which source guides the agent’s next action?"
+    "en": "When a user, a model’s memory and a tool disagree, which source guides the agent’s next action?",
+    "equal_first": [
+      "Yaxing Lyu",
+      "Shengjie Zhou",
+      "Binbin Toh"
+    ],
+    "corresponding": [
+      "Lijun Li"
+    ],
+    "byline_source": "https://arxiv.org/pdf/2609.03588#page=1",
+    "figure_page": 2
   },
   {
     "key": "critic",
@@ -54,7 +71,17 @@
     ],
     "url": "https://arxiv.org/abs/2603.15600",
     "zh": "用强化学习训练模型逐步判断机器人操作过程。",
-    "en": "Training a model with reinforcement learning to critique a manipulation trajectory as it unfolds."
+    "en": "Training a model with reinforcement learning to critique a manipulation trajectory as it unfolds.",
+    "equal_first": [
+      "Yibin Liu",
+      "Yaxing Lyu",
+      "Daqi Gao"
+    ],
+    "corresponding": [
+      "Yao Mu"
+    ],
+    "byline_source": "https://arxiv.org/pdf/2603.15600#page=1",
+    "figure_page": 2
   },
   {
     "key": "r3dp",
@@ -83,7 +110,18 @@
     ],
     "url": "https://arxiv.org/abs/2603.14498",
     "zh": "在机器人操作中，同时考虑三维空间感知与实时决策。",
-    "en": "Combining 3D spatial perception with real-time action selection for manipulation."
+    "en": "Combining 3D spatial perception with real-time action selection for manipulation.",
+    "equal_first": [
+      "Yuhao Zhang",
+      "Wanxi Dong",
+      "Yue Shi",
+      "Yi Liang"
+    ],
+    "corresponding": [
+      "Yao Mu"
+    ],
+    "byline_source": "https://arxiv.org/pdf/2603.14498#page=1",
+    "figure_page": 2
   },
   {
     "key": "uniace",
@@ -107,7 +145,20 @@
     ],
     "url": "https://arxiv.org/abs/2605.27898",
     "zh": "用统一框架比较语言模型在不同任务中的智能体能力。",
-    "en": "A shared framework for comparing agent capabilities across language models and tasks."
+    "en": "A shared framework for comparing agent capabilities across language models and tasks.",
+    "equal_first": [
+      "Pengyu Zhu",
+      "Lijun Li",
+      "Yaxing Lyu"
+    ],
+    "corresponding": [
+      "Lijun Li",
+      "Li Sun",
+      "Sen Su",
+      "Jing Shao"
+    ],
+    "byline_source": "https://arxiv.org/pdf/2605.27898#page=1",
+    "figure_page": 3
   },
   {
     "key": "music",
@@ -125,7 +176,17 @@
     ],
     "url": "https://escholarship.org/uc/item/8vm0733p",
     "zh": "通过脑电实验，比较生成音乐与人类创作的音乐对情绪调节的影响。",
-    "en": "An EEG experiment comparing how generated and human-composed music affect emotion regulation."
+    "en": "An EEG experiment comparing how generated and human-composed music affect emotion regulation.",
+    "equal_first": [
+      "Jiayu Bao",
+      "Yaxing Lyu"
+    ],
+    "corresponding": [
+      "Jingyi Yang",
+      "Yucheng Jin",
+      "Jiangtao Gong"
+    ],
+    "byline_source": "https://escholarship.org/content/qt8vm0733p/qt8vm0733p.pdf#page=2"
   },
   {
     "key": "shadows",
@@ -144,6 +205,17 @@
     ],
     "url": "https://arxiv.org/abs/2510.11246",
     "zh": "研究多智能体协作系统中的安全与信任问题。",
-    "en": "A study of security and trust in cooperating language-model agents."
+    "en": "A study of security and trust in cooperating language-model agents.",
+    "equal_first": [
+      "Pengyu Zhu",
+      "Lijun Li",
+      "Yaxing Lyu"
+    ],
+    "corresponding": [
+      "Lijun Li",
+      "Sen Su",
+      "Jing Shao"
+    ],
+    "byline_source": "https://arxiv.org/pdf/2510.11246#page=1"
   }
 ]

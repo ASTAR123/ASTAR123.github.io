@@ -1,92 +1,126 @@
-"""Rebuild the two self-contained language editions with Python 3."""
+"""Build the English homepage, its legacy alias and the Chinese edition."""
 import base64
+from functools import lru_cache
 from html import escape
 import json
 from pathlib import Path
 
-src = Path(__file__).resolve().parent
-root = src.parent
-papers = json.loads((src / 'papers.json').read_text())
-scholar = 'https://scholar.google.com/citations?user=wUzKxvsAAAAJ'
-github = 'https://github.com/ASTAR123'
-advisor = '<a href="https://yanchaoyang.github.io/">Yanchao Yang</a>'
-han = '<a href="https://scholar.google.com/citations?user=Ifkee-EAAAAJ">Han Wang</a>'
-mu = '<a href="https://yaomarkmu.github.io/">Yao (Mark) Mu</a>'
-motto = '世界正在我眼前自行展开，我觉得我能去任何地方，做任何事情，成为任何人。'
+SRC = Path(__file__).resolve().parent
+ROOT = SRC.parent
+SITE = 'https://astar123.github.io/'
+SCHOLAR = 'https://scholar.google.com/citations?user=wUzKxvsAAAAJ'
+GITHUB = 'https://github.com/ASTAR123'
+PAPERS = json.loads((SRC / 'papers.json').read_text())
+MOTTO = '世界正在我眼前自行展开，我觉得我能去任何地方，做任何事情，成为任何人。'
+INSTITUTIONS = json.loads((SRC / 'institutions.json').read_text())
 
-def data_uri(file, mime):
-    data = (root / 'assets' / file).read_bytes()
-    return 'data:' + mime + ';base64,' + base64.b64encode(data).decode()
+@lru_cache
+def asset(name):
+    path = ROOT / 'assets' / name
+    mime = {'.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.ttf':'font/ttf'}[path.suffix]
+    return f'data:{mime};base64,' + base64.b64encode(path.read_bytes()).decode()
 
-def build(english):
-    def tr(zh, en):
-        return en if english else zh
-    lang = tr('zh-CN', 'en')
-    def edition(label, file):
-        return f'<link rel="alternate" hreflang="{label}" href="https://astar123.github.io/{file}">'
-    bio = tr(f'我在香港大学计算与数据科学学院直博，跟随 {advisor} 教授研究具身智能与机器人。我想知道，AI 怎样才能走进物理世界，与人一起生活和工作。', f'My direct-entry PhD at the University of Hong Kong’s School of Computing and Data Science focuses on embodied AI and robotics with Prof. {advisor}. I want to understand how AI can act in the physical world and work alongside people.')
-    research = tr('研究论文', 'Research papers')
-    journey = tr('学术经历', 'Academic journey')
-    life = tr('研究之外', 'Away from the lab')
-    topics = {'all': tr('全部','All'), 'embodied': tr('具身智能','Embodied AI'), 'agents': tr('语言智能体','LLM agents'), 'brain': tr('脑与认知','Brain & cognition')}
-    filters = ''.join(f'<button type="button" data-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}</button>' for key,label in topics.items())
-    rows = []
-    for p in papers:
-        key = p['key']
-        authors = ', '.join('<strong>Yaxing Lyu</strong>' if a=='Yaxing Lyu' else escape(a) for a in p['authors'])
-        repo = {'model': 'DS-VLA','kc':'KC-Bench'}.get(key)
-        code = f'<a href="{github}/{repo}">{tr("代码","Code")}</a>' if repo else ''
-        rows.append(f"""<article class="paper" data-topics="{' '.join(p['tags'])}"><div class="pub-venue">{p['venue']}</div>
-<div class="paper-main"><h3><a href="{p['url']}">{escape(p['title'])}</a></h3>
-<p data-edit-id="summary-{key}">{escape(p[tr('zh','en')])}</p><details><summary>{tr('作者','Authors')} ({len(p['authors'])})</summary>{authors}</details></div>
-<div class="paper-links"><a aria-label="{escape(p['title'])}" href="{p['url']}">{tr('论文','Paper')}</a>{code}</div></article>""")
-    def entry(key, title, body):
-        return f'<div class="entry"><h3>{title}</h3><p data-edit-id="{key}">{body}</p></div>'
-    education = [
-        entry('hku',tr('香港大学 · 直博','The University of Hong Kong · Direct-entry PhD'),tr(f'在计算与数据科学学院（CDS），我的博士研究聚焦具身智能与机器人，导师是 {advisor} 教授。',f'My doctoral research in the School of Computing and Data Science focuses on embodied intelligence and robotics under the supervision of Prof. {advisor}.')),
-        entry('xmu',tr('厦门大学 · 人工智能本科','Xiamen University · Artificial Intelligence'),tr(f'本科就读于厦门大学马来西亚分校，专业为人工智能。厦门大学是「985 工程」「211 工程」和「双一流」建设高校。在研究中，我与 {han} 教授和 {mu} 教授保持紧密合作。',f'I studied artificial intelligence at Xiamen University Malaysia. Xiamen University is part of China’s Project 985, Project 211 and Double First-Class initiative. My research collaborations include Prof. {han} and Prof. {mu}.')),
-        entry('ra',tr('研究助理与暑期学校','Research assistantships & summer school'),tr('我曾在清华大学、上海交通大学和香港理工大学参与研究助理工作，也参加过西湖大学的暑期学校。','I took on research assistantships at Tsinghua University, Shanghai Jiao Tong University and The Hong Kong Polytechnic University. I also attended summer school at Westlake University.')),
-        entry('labs',tr('可信智能体与类脑研究','Trustworthy agents & brain-inspired AI'),tr('在上海人工智能实验室，我参与安全可信智能体研究。在广东省智能科学与技术研究院，我以研究助理身份探索脑启发人工智能。','At Shanghai AI Laboratory, I worked on agent safety and trustworthiness. As a research assistant at the Guangdong Institute of Intelligence Science and Technology, I explored brain-inspired AI.'))]
-    notes = [
-        entry('life-games',tr('在地图里，也在路上','In games and on the road'),tr('我喜欢旅行，也常玩《无畏契约》和《英雄联盟》。换一张地图，或走进一个陌生的地方，都是我很享受的事。','I like traveling, and I play VALORANT and League of Legends. I enjoy finding my bearings on a new map, in a game or on the road.')),
-        entry('life-debate',tr('辩论、建模与创新竞赛','Debate, modeling and innovation'),tr('我参加过辩论比赛并获奖，也在美国大学生数学建模竞赛（美赛）和中国国际大学生创新大赛（2024）中取得过成绩。','I won awards in debate and earned results in the Mathematical Contest in Modeling and the China International College Students’ Innovation Competition 2024.')),
-        entry('life-brand',tr('一次校园文创创业','A campus design venture'),tr('我和伙伴们创办过自己的校园文创品牌。品牌最终没能做下去，但和一群人把想法做成真实产品的经历，我一直珍惜。','I started a campus creative brand with friends. It eventually folded. I still value the experience of turning an idea into something tangible together.'))]
-    title = tr('吕亚星 Yaxing Lyu · 个人主页','Yaxing Lyu · Research & Field Notes')
-    css = (src/'style.css').read_text()
-    css = "@font-face{font-family:'Instrument Serif';src:url("+data_uri('instrument-serif.ttf','font/ttf')+") format('truetype');font-display:swap} :root{--terrain:url("+data_uri('terrain.webp','image/webp')+")}"+css
-    css += "@font-face{font-family:'Field Notes CJK';src:url("+data_uri('noto-sc-subset.ttf','font/ttf')+") format('truetype');font-display:swap}"
-    css += (src/'vendor/html-runtime.css').read_text()
-    runtime=(src/'vendor/html-runtime.js').read_text()
-    cover = data_uri('yaxing-lyu.jpg','image/jpeg')
-    nav = f'<a href="#papers">{tr("论文","Papers")}</a><a href="#journey">{tr("经历","Journey")}</a><a href="#life">{tr("生活","Life")}</a>'
-    def chapter(kicker,heading):
-        return f'<div class="chapter"><span class="section-kicker">{kicker}</span><h2>{heading}</h2></div>'
-    body = f"""<!doctype html>
-<html lang="{lang}" data-edit-key="yaxing-field-notes-{lang}" data-export-name="Yaxing-Lyu-{lang}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5ed">
-<title>{title}</title><meta name="description" content="{tr('吕亚星，具身智能、语言智能体与脑启发人工智能研究。论文、学术经历和研究之外的生活。','Yaxing Lyu studies embodied intelligence, LLM agents and brain-inspired AI. Explore research papers, academic experience and life beyond the lab.')}">
-{edition('zh-CN','')}{edition('en','en.html')}
-<link rel="icon" href="{data_uri('icon.png','image/png')}"><style>{css}</style></head><body id="top">
-<a href="#main" class="skip">{tr('跳至正文','Skip to content')}</a>
-<header><div class="wrap bar"><a href="#top" class="brand" aria-label="Yaxing Lyu"><span aria-hidden="true" class="compass"></span><span>Y. Lyu</span></a><nav aria-label="{tr('主导航','Main navigation')}">{nav}<a class="lang" lang="{tr('en','zh-CN')}" href="{tr('en.html','index.html')}">{tr('EN','中文')}</a></nav></div></header>
-<main id="main"><section class="wrap hero" aria-label="{tr('个人简介','Introduction')}"><div>
-<div class="meta">HKU · COMPUTING &amp; DATA SCIENCE</div>
-<h1 aria-label="Yaxing Lyu 吕亚星"><span>Yaxing</span><span class="name-row"><span>Lyu<span class="period">.</span></span><span class="name-cn" lang="zh-CN">吕亚星</span></span></h1>
-<p class="hero-bio" data-edit-id="intro">{bio}</p>
-<div class="links"><a class="primary" href="#papers">{tr('查看研究论文','Explore my research')}</a><a href="{scholar}">Google Scholar</a><a href="{github}">GitHub</a></div></div>
-<div><div class="plate"><span class="plate-label">FIELD NOTES / Y.L.</span><figure class="snapshot"><img src="{cover}" width="128" height="119" alt="{tr('吕亚星的 Google Scholar 头像','Yaxing Lyu’s Google Scholar portrait')}"><figcaption>Yaxing Lyu</figcaption></figure><span class="plate-foot">22.28° N · 114.14° E</span></div><div class="caption"><span>{tr('研究手记','Research field notes')}</span><span>Hong Kong / 香港</span></div></div></section>
-<section id="papers" class="section"><div class="wrap"><div class="section-title"><div><span class="section-kicker">PUBLICATIONS</span><h2>{research}</h2></div><a href="{scholar}">{tr('完整学术档案','Scholar profile')}</a></div>
-<div class="filters" role="group" aria-label="{tr('按研究主题筛选','Filter by research topic')}" hidden>{filters}</div>
-<div id="paper-list">{''.join(rows)}</div></div></section>
-<section id="journey" class="section wrap chapters">{chapter('BACKGROUND',journey)}<div>{''.join(education)}</div></section>
-<div class="life" id="life"><section class="wrap section"><div class="chapters">{chapter('PERSONAL NOTES',life)}<div>{''.join(notes)}</div></div>
-<div class="quote"><span class="quote-mark" aria-hidden="true">“</span><blockquote><p lang="zh-CN" data-edit-id="motto">{motto}</p><cite>{tr('玛丽·劳森《乌鸦湖》','Mary Lawson, Crow Lake · Chinese translation')}</cite></blockquote></div></section></div></main>
-<footer class="wrap footer-inner"><span class="signature">YAXING LYU / 吕亚星</span><div><a href="{github}">GitHub</a><a href="{scholar}">Google Scholar</a><a href="#top">{tr('回到顶部','Back to top')}</a></div></footer>
+def link(url, label):
+    return f'<a href="{escape(url, quote=True)}">{label}</a>'
+
+def authors(paper, zh):
+    names = []
+    for name in paper['authors']:
+        label = escape(name)
+        if name == 'Yaxing Lyu':
+            label = f'<strong>{label}</strong>'
+        marks = []
+        if name in paper['equal_first']:
+            marks.append(('*', '共同第一作者' if zh else 'Co-first author'))
+        if name in paper['corresponding']:
+            marks.append(('✉', '通讯作者' if zh else 'Corresponding author'))
+        symbols = ''.join(f'<sup class="{"mail-mark" if symbol == "✉" else "star"}" aria-label="{role}" title="{role}">{symbol}</sup>' for symbol,role in marks)
+        names.append(f'<span class="author">{label}{symbols}</span>')
+    return ', '.join(names)
+
+def publication(p, zh):
+    key = p['key']
+    thumb = ''
+    if 'figure_page' in p:
+        pdf = p['url'].replace('/abs/', '/pdf/') + '#page=' + str(p['figure_page'])
+        thumb = f'<a class="figure" href="{pdf}" aria-label="{escape(p["title"])} — figure"><img loading="lazy" alt="" src="{asset(f"papers/{key}.webp")}"></a>'
+    code = {'model':'DS-VLA','kc':'KC-Bench'}.get(key)
+    links = [link(p['url'], '论文原文' if zh else 'Paper')]
+    if code:
+        links.append(link(f'{GITHUB}/{code}', '代码' if zh else 'Code'))
+    if key == 'r3dp':
+        links.append(link('https://dazazh.github.io/r3dp-project-page/', '项目主页' if zh else 'Project'))
+    return f"""<article class="paper" data-topics="{' '.join(p['tags'])}"><div class="paper-copy">
+<div class="venue">{escape(p['venue'])}</div><h3>{link(p['url'],escape(p['title']))}</h3>
+<p class="byline">{authors(p,zh)}</p><p class="summary" data-edit-id="summary-{key}">{escape(p['zh' if zh else 'en'])}</p>
+<div class="paper-links">{' '.join(links)}</div></div>{thumb}</article>"""
+
+def institution(item, zh):
+    lang = 'zh' if zh else 'en'
+    key = item['key']
+    image = f'<img alt="" loading="lazy" src="{asset(f"institutions/{key}.webp")}">' if item.get('logo') else ''
+    return f"""<article class="affiliation"><div class="org-mark mark-{key}">{image}</div><div>
+<h3>{link(item['url'],escape(item[lang]))}</h3><p data-edit-id="org-{key}">{item['role_'+lang]}</p></div></article>"""
+
+def build(zh):
+    def tr(en, cn):
+        return cn if zh else en
+    lang = tr('en','zh-CN')
+    advisor = link('https://yanchaoyang.github.io/', 'Yanchao Yang')
+    han = link('https://scholar.google.com/citations?user=Ifkee-EAAAAJ', 'Han Wang')
+    mu = link('https://yaomarkmu.github.io/', 'Yao (Mark) Mu')
+    hku = link('https://www.hku.hk/',tr('The University of Hong Kong','香港大学'))
+    xmu = link('https://www.xmu.edu.cn/',tr('Xiamen University','厦门大学'))
+    intro = tr(f'I’m pursuing a direct-entry PhD in embodied intelligence and robotics at the School of Computing and Data Science, {hku}, supervised by Prof. {advisor}.',f'我在{hku}计算与数据科学学院直博，跟随 {advisor} 教授研究具身智能与机器人。')
+    undergrad = tr(f'I studied artificial intelligence as an undergraduate at {xmu}. I work closely with Prof. {han} and Prof. {mu}.',f'我本科就读于{xmu}人工智能专业，与 {han} 教授和 {mu} 教授保持紧密合作。')
+    focus = tr('I study how robots perceive their surroundings, how language agents decide what to trust, and what both can learn from the brain. My long-term question is how to bring AI into the physical world to work alongside people.','我关心机器人如何感知周围的环境，语言智能体如何判断该相信哪些信息，以及我们能从大脑中学到什么。我希望让 AI 走进物理世界，与人一起生活和工作。')
+    topics = {'all':tr('All','全部'),'embodied':tr('Embodied AI','具身智能'),'agents':tr('LLM agents','语言智能体'),'brain':tr('Brain & cognition','脑与认知')}
+    buttons = ''.join(f'<button type="button" data-filter="{k}" aria-pressed="{str(k=="all").lower()}">{v}</button>' for k,v in topics.items())
+    sections = {'about':tr('About','关于我'),'papers':tr('Publications','研究论文'),'journey':tr('Experience','学术经历'),'life':tr('Outside the lab','研究之外')}
+    nav = ''.join(link('#'+k,v) for k,v in sections.items())
+    life = [
+        ('travel',tr('Games & travel','游戏与旅行'),tr('I like exploring a new place on foot, and I enjoy finding my way around a new map in VALORANT or League of Legends.','我喜欢步行探索陌生的地方，也很享受在《无畏契约》和《英雄联盟》里熟悉一张新地图的过程。')),
+        ('debate',tr('Debate & competitions','辩论与竞赛'),tr('I competed and won awards in debate. I also took part and earned recognition in the Mathematical Contest in Modeling and the China International College Students’ Innovation Competition 2024.','我曾在辩论比赛中获奖，也在美国大学生数学建模竞赛和中国国际大学生创新大赛（2024）中取得过成绩。')),
+        ('brand',tr('A campus design brand','校园文创'),tr('Some friends and I started a campus design brand. The venture eventually folded, but I still value what I learned from making something together and trying to find its audience.','我和伙伴们创办过校园文创品牌。品牌最终没能做下去，但我很珍惜和大家一起做出产品、寻找受众的经历。'))]
+    notes=''.join(f'<div class="note"><h3>{head}</h3><p data-edit-id="life-{k}">{body}</p></div>' for k,head,body in life)
+    title = tr('Yaxing Lyu | Embodied AI & Robotics','吕亚星 | 具身智能与机器人')
+    quote = tr('The world is unfolding before my eyes. I feel I could go anywhere, do anything, be anyone.', MOTTO)
+    url = SITE + ('zh.html' if zh else '')
+    css = (SRC / 'style.css').read_text()
+    for name,file in [('Instrument Serif','instrument-serif.ttf'),('Profile CJK','noto-sc-subset.ttf')]:
+        css+=f"@font-face{{font-family:'{name}';src:url({asset(file)}) format('truetype');font-display:swap}}"
+    css += (SRC/'vendor/html-runtime.css').read_text()
+    runtime = (SRC/'vendor/html-runtime.js').read_text()
+    legend = tr('<span>*</span> Co-first author <b>·</b> <span class="mail-mark">✉</span> Corresponding author','<span>*</span> 共同第一作者 <b>·</b> <span class="mail-mark">✉</span> 通讯作者')
+    exp = ''.join(institution(item,zh) for item in INSTITUTIONS)
+    body=f"""<!doctype html>
+<html lang="{lang}" data-edit-key="yaxing-harbour-{lang}" data-export-name="Yaxing-Lyu-{lang}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
+<meta name="description" content="{tr('Yaxing Lyu’s academic homepage. Embodied AI, robotics, LLM agents and brain-inspired intelligence at the University of Hong Kong.','吕亚星的学术主页。香港大学，具身智能、机器人、语言智能体与脑启发人工智能。')}"><meta name="theme-color" content="#fafbf9">
+<link rel="canonical" href="{url}"><link rel="alternate" hreflang="en" href="{SITE}"><link rel="alternate" hreflang="zh-CN" href="{SITE}zh.html"><link rel="alternate" hreflang="x-default" href="{SITE}">
+<link rel="icon" href="{asset('icon.png')}"><style>{css}</style></head>
+<body id="top"><a class="skip" href="#main">{tr('Skip to content','跳至正文')}</a>
+<header class="mast"><div class="wrap mast-inner"><a class="wordmark" href="#top">Yaxing Lyu <span lang="zh-CN">吕亚星</span></a>
+<nav aria-label="{tr('Main navigation','主导航')}">{nav}</nav><a class="lang" href="{tr('zh.html','index.html')}" lang="{tr('zh-CN','en')}">{tr('中文','EN')}</a></div></header>
+<div class="panorama"><img class="harbour" src="{asset('hong-kong-harbour.webp')}" alt="" fetchpriority="high"><div class="wrap scene">
+<blockquote><p data-edit-id="motto">{quote}</p><cite>{tr('Mary Lawson, <i>Crow Lake</i> · from the Chinese translation','玛丽·劳森《乌鸦湖》')}</cite></blockquote>
+</div></div>
+<div class="wrap layout"><aside aria-label="{tr('Researcher profile','研究者简介')}"><div class="profile"><img class="portrait" src="{asset('yaxing-lyu.jpg')}" width="128" height="119" alt="{tr('Portrait of Yaxing Lyu','吕亚星的个人照片')}">
+<div class="identity"><h1>Yaxing Lyu</h1><div class="chinese" lang="zh-CN">吕亚星</div><p>{tr('Embodied AI & Robotics','具身智能与机器人')}<br>{tr('The University of Hong Kong','香港大学')}</p></div>
+<div class="contact">{link(SCHOLAR,'Google Scholar')}{link(GITHUB,'GitHub')}</div></div></aside>
+<main id="main"><section id="about" class="about"><h2>{tr('About me','关于我')}</h2><p data-edit-id="intro">{intro}</p><p data-edit-id="undergrad">{undergrad}</p><p data-edit-id="research-focus">{focus}</p></section>
+<section id="papers"><div class="section-head"><h2>{sections['papers']}</h2>{link(SCHOLAR,tr('Google Scholar','完整学术档案'))}</div>
+<div class="filters" role="group" aria-label="{tr('Filter by research topic','按主题筛选')}" hidden>{buttons}</div><p class="legend">{legend}</p>
+{''.join(publication(p,zh) for p in PAPERS)}</section>
+<section id="journey"><h2>{sections['journey']}</h2><div class="affiliations">{exp}</div></section>
+<section id="life"><h2>{sections['life']}</h2>{notes}</section></main></div>
+<footer><div class="wrap"><span>Yaxing Lyu · 吕亚星</span>{link('#top',tr('Back to top','回到顶部'))}</div></footer>
 <!-- Editing runtime by powerycy, personal-homepage-skill. See src/vendor/LICENSE.txt. -->
-<script>{(src/'site.js').read_text()}</script>
-<script>if(location.protocol==='file:' || new URLSearchParams(location.search).has('edit') || document.documentElement.dataset.editVersion){{{runtime}}}</script>
-</body></html>"""
-    (root/tr('index.html','en.html')).write_text(body)
-if __name__ == '__main__':
-    for english in (False,True):
-        build(english)
+<script>{(SRC/'site.js').read_text()}</script>
+<script>if(location.protocol==='file:' || new URLSearchParams(location.search).has('edit') || document.documentElement.dataset.editVersion){{{runtime}}}</script></body></html>"""
+    for name in (['zh.html'] if zh else ['index.html','en.html']):
+        (ROOT/name).write_text(body)
+
+if __name__=='__main__':
+    build(False)
+    build(True)

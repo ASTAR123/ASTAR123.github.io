@@ -43,7 +43,10 @@ def publication(p, zh):
     thumb = ''
     if 'figure_page' in p:
         pdf = p['url'].replace('/abs/', '/pdf/') + '#page=' + str(p['figure_page'])
-        thumb = f'<a class="figure" href="{pdf}" aria-label="{escape(p["title"])} — figure"><img loading="lazy" alt="" src="{asset(f"papers/{key}.webp")}"></a>'
+        caption = p.get('figure_caption', {}).get('zh' if zh else 'en', '')
+        label = caption or ('论文配图' if zh else 'Paper figure')
+        caption_html = f'<span class="figure-caption">{escape(caption)}</span>' if caption else ''
+        thumb = f'<a class="figure" href="{pdf}" aria-label="{escape(p["title"])} — {escape(label)}"><img loading="lazy" alt="" src="{asset(f"papers/{key}.webp")}">{caption_html}</a>'
     code = {'model':'DS-VLA','kc':'KC-Bench'}.get(key)
     links = [link(p['url'], '论文原文' if zh else 'Paper')]
     if code:
@@ -60,7 +63,7 @@ def institution(item, zh):
     key = item['key']
     image = f'<img alt="" loading="lazy" src="{asset(f"institutions/{key}.webp")}">' if item.get('logo') else ''
     return f"""<article class="affiliation"><div class="org-mark mark-{key}">{image}</div><div>
-<h3>{link(item['url'],escape(item[lang]))}</h3><p data-edit-id="org-{key}">{item['role_'+lang]}</p></div></article>"""
+<h4>{link(item['url'],escape(item[lang]))}</h4><p data-edit-id="org-{key}">{item['role_'+lang]}</p></div></article>"""
 
 def build(zh):
     def tr(en, cn):
@@ -92,7 +95,11 @@ def build(zh):
     css += (SRC/'vendor/html-runtime.css').read_text()
     runtime = (SRC/'vendor/html-runtime.js').read_text()
     legend = tr('<span>*</span> Co-first author <b>·</b> <span class="mail-mark">✉</span> Corresponding author','<span>*</span> 共同第一作者 <b>·</b> <span class="mail-mark">✉</span> 通讯作者')
-    exp = ''.join(institution(item,zh) for item in INSTITUTIONS)
+    group_titles = {'education':tr('Education','教育背景'), 'other':tr('Research & other experience','研究及其他经历')}
+    groups = []
+    for category, items in INSTITUTIONS.items():
+        cards = ''.join(institution(item,zh) for item in items)
+        groups.append(f'<div class="experience-group"><h3>{escape(group_titles[category])}</h3><div class="affiliations">{cards}</div></div>')
     body=f"""<!doctype html>
 <html lang="{lang}" data-edit-key="yaxing-harbour-{lang}" data-export-name="Yaxing-Lyu-{lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}</title>
@@ -112,7 +119,7 @@ def build(zh):
 <section id="papers"><div class="section-head"><h2>{sections['papers']}</h2>{link(SCHOLAR,tr('Google Scholar','完整学术档案'))}</div>
 <div class="filters" role="group" aria-label="{tr('Filter by research topic','按主题筛选')}" hidden>{buttons}</div><p class="legend">{legend}</p>
 {''.join(publication(p,zh) for p in PAPERS)}</section>
-<section id="journey"><h2>{sections['journey']}</h2><div class="affiliations">{exp}</div></section>
+<section id="journey"><h2>{sections['journey']}</h2>{''.join(groups)}</section>
 <section id="life"><h2>{sections['life']}</h2>{notes}</section></main></div>
 <footer><div class="wrap"><span>Yaxing Lyu · 吕亚星</span>{link('#top',tr('Back to top','回到顶部'))}</div></footer>
 <!-- Editing runtime by powerycy, personal-homepage-skill. See src/vendor/LICENSE.txt. -->

@@ -22,7 +22,11 @@
       "Yujie Wu"
     ],
     "byline_source": "https://arxiv.org/pdf/2609.32253#page=1",
-    "figure_page": 2
+    "figure_page": 4,
+    "figure_caption": {
+      "en": "Fig. 3 · Model overview",
+      "zh": "图 3 · 模型主流程"
+    }
   },
   {
     "key": "kc",

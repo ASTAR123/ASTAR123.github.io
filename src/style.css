@@ -25,10 +25,15 @@ h2{font:600 clamp(1.45rem,2.15vw,1.87rem)/1.2 var(--sans);letter-spacing:-.045em
 .byline,.summary{margin-top:.5rem}.byline{font-size:.91rem;line-height:1.65;color:var(--muted)}.author{display:inline-block}.byline strong{color:#1f4148}.byline sup{font-size:.76em;line-height:0;margin-left:1px;font-family:var(--sans)}
 .summary{line-height:1.55}.paper-links{display:flex;gap:.9rem;margin-top:.6rem}.paper-links a{font-size:.84rem;font-weight:650;border-bottom:1px solid #a8c5bd}
 .figure{flex:0 0 23%;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 5px;margin-top:4px;overflow:hidden;align-self:center}.figure img{display:block;width:100%;height:auto;max-height:120px;object-fit:contain}
+.experience-group+.experience-group{margin-top:1.45rem}
+.experience-group>h3{font-size:1.08rem;color:var(--link);margin:0 0 .55rem}
+.affiliation h4{margin:0}
+.figure-caption{display:block;margin-top:.4rem;text-align:center;color:var(--muted);font-size:.76rem;line-height:1.4}
+.figure:has(.figure-caption){text-decoration:none}
 .affiliations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px}
 .affiliation{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;align-items:start;padding:17px 0;border-top:1px solid var(--line)}
 .org-mark{width:56px;height:56px;display:grid;place-items:center;border-radius:10px;background:white;border:1px solid #dce3e3;padding:6px}.org-mark img{max-width:100%;max-height:100%;object-fit:contain}.mark-shlab{background:#254877;border-color:#254877}
-.affiliation h3,.note h3{font-size:1rem;line-height:1.4}.affiliation h3 a{color:var(--ink);text-decoration:none}.affiliation h3 a:hover{text-decoration:underline}.affiliation p{font-size:.88rem;line-height:1.55;color:var(--muted);margin-top:.26rem}
+.affiliation h4,.note h3{font-size:1rem;line-height:1.4}.affiliation h4 a{color:var(--ink);text-decoration:none}.affiliation h4 a:hover{text-decoration:underline}.affiliation p{font-size:.88rem;line-height:1.55;color:var(--muted);margin-top:.26rem}
 .note{margin:1.12rem 0}.note p{margin-top:.23rem}.note:last-child{margin-bottom:0}footer{border-top:1px solid var(--line)}footer>.wrap{display:flex;justify-content:space-between;padding-block:20px;color:var(--muted);font-size:.88rem}
 [hidden]{display:none!important}
 @media(max-width:900px){.layout{grid-template-columns:165px minmax(0,1fr);gap:32px}.affiliations{grid-template-columns:1fr}.scene blockquote{max-width:480px}nav{gap:18px}.mast-inner{gap:18px}.figure{flex-basis:22%}}
